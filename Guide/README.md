@@ -10,11 +10,18 @@ This pipeline may work on two different phases: first, an R-independent phase, i
 
 ![image](https://github.com/omarentiauspe/SYNNER/blob/main/Guide/figure_tutorial.png)
 
-# Downloading data #
+# Downloading sample data #
 
 Only two files are needed to run SYNNER - a phylogenetic tree in Newick format and a phenotypic matrix. Here, we will test the implementation of SYNNER on three subsamples of the total evidence TNT topology and phenotypic matrix provided by Zaher et al. (2023). This matrix contains 785 characters and 91 terminal reptile taxa. I have subsampled the Elapoidea clade, 14 terminals. This file is available as "matrix.txt" in this folder. As for its phylogeny, I have pruned the bayesian inference phylogenetic tree of this work, which is provided here as "tree.tre".
 
 While both large and medium subsamples work well in this pipeline, I find it infeasible to print a topology with over 785 plotted characters for representation in an A4 sheet, as it will result in either superimposed characters or a large figure; rather, these should be seen as supplementary material, or visual aids in the phenotypic trace history of characters over clades.
+
+# Installation #
+
+SYNNER, on its latest version, can be installed directly from Github.
+
+```install.packages("https://github.com/omarentiauspe/SYNNER/releases/download/Phylogenetics/SYNNER_0.0.0.9000.tar.gz", repos = NULL, type = "source")```
+
 
 # R-independent analyses #
 
