@@ -1,5 +1,5 @@
 # SYNNER
-SYNapomorphyNodeplottER
+SYNNER: an R package for handling and plotting TNT-optimized phenotypic characters on phylogenetic trees
 ![image](https://github.com/omarentiauspe/SYNNER/blob/main/SYNNER.png)
 # RUNNING SYNNER
 
