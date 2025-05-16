@@ -31,6 +31,6 @@ Imports:
 	dplyr
 
 # CITATION INFORMATION
-Entiauspe-Neto, O.M. (2025). SYNNER: an R package for handling and plotting TNT-optimized phenotypic characters on phylogenetic trees, version 1.0. Published in Github on [INSERT].
+Entiauspe-Neto, O.M. (2025). SYNNER: an R package for handling and plotting TNT-optimized phenotypic characters on phylogenetic trees, version 1.0. Published in Github on May 16 2025.
 
 Zenodo link for release:
