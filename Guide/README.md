@@ -139,12 +139,19 @@ In this final step, we will use a function to plot our phylogenetic tree with op
 they appear on your topology. As you will see, this function has several parameters for user customization.
 
 ```plot_tree_with_synapomorphies(tree_ml_with_labels, adjusted_df, species_col = "Species",```
+
 ```branch_scaling_factor = 0.2, plot_width = 80, plot_height = 80,```
+
 ```circle_size_factor = 0.008,  # Smaller circles for large plots```
+
 ```label_offset = +1.6,        # Place labels below circles```
+
 ```circle_text_size_factor = 5.8,  # Default size for text inside circles```
+
 ```label_text_size_factor = 5.8,   # Slightly larger text for state labels```
+
 ```tip_label_size_factor = 5.0,    # Reduce tip label size for dense trees```
+
 ```pdf_output = "phylogeny_with_characters.pdf")```
 
 
