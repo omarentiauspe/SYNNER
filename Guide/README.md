@@ -138,27 +138,27 @@ Now, based on this table, transfer node labels.
 In this final step, we will use a function to plot our phylogenetic tree with optimized phenotypic characters. They will be optimized as either "apomorphic" or "homoplastic", depending on how many times
 they appear on your topology. As you will see, this function has several parameters for user customization.
 
-```plot_tree_with_synapomorphies(tree_ml_with_labels, #Phylogenetic tree with TNT labels```
+```plot_tree_with_synapomorphies(tree_ml_with_labels,        #Phylogenetic tree with TNT labels```
 
-```adjusted_df, #Adjusted dataframe, modified from SYNNER-LOG.txt```
+```adjusted_df,        #Adjusted dataframe, modified from SYNNER-LOG.txt```
 
-```species_col = "Species", #Species object ```
+```species_col = "Species",        #Species object ```
 
-```branch_scaling_factor = 0.2, #Parameter for elongating or reducing branch lenght```
+```branch_scaling_factor = 0.2,        #Parameter for elongating or reducing branch lenght```
 
-```plot_width = 80, plot_height = 80, #Parameter for output PDF size```
+```plot_width = 80, plot_height = 80,        #Parameter for output PDF size```
 
-```circle_size_factor = 0.008,  # Smaller circles for large plots```
+```circle_size_factor = 0.008,        # Smaller circles for large plots```
 
 ```label_offset = +1.6,        # Place labels below circles```
 
-```circle_text_size_factor = 5.8,  # Default size for text inside circles```
+```circle_text_size_factor = 5.8,        # Default size for text inside circles```
 
-```label_text_size_factor = 5.8,   # Slightly larger text for state labels```
+```label_text_size_factor = 5.8,        # Slightly larger text for state labels```
 
-```tip_label_size_factor = 5.0,    # Reduce tip label size for dense trees```
+```tip_label_size_factor = 5.0,        # Reduce tip label size for dense trees```
 
-```pdf_output = "phylogeny_with_characters.pdf")```
+```pdf_output = "phylogeny_with_characters.pdf")        #Output PDF```
 
 
 # 10. Your output #
