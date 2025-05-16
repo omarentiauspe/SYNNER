@@ -31,7 +31,7 @@ The steps below can be executed from R environment or outside.
 
 After downloading the two files, set your directory, load SYNNER and its two dependencies.
 
-Setting the directory [Keep in mind, this is my personal directory]:
+Setting the directory **[Keep in mind, this is my personal directory]**:
 
 ``` setwd("~/Documents/programs/R/new_proj/tutorial_2")``` 
 
@@ -70,11 +70,11 @@ It should produce a file in your Rdir entitled ```SYNNER.tnt```, which contains 
 In this step, we will set paths and use the ```SYNNER.tnt``` script to run our TNT analysis, within R environment. Keep in mind, this function was tested solely within Linux / Mac OS. You can still do it 
 manually, by pasting the contents of ```SYNNER.tnt``` within TNT.
 
-Set your TNT path [Keep in mind, this is my personal directory]:
+Set your TNT path **[Keep in mind, this is my personal directory]**:
 
 ```tnt_path <- "/home/omarneto/Documents/programs/TNT/tnt-linux/TNT-bin/tnt"```
 
-Set your current Rdir [Keep in mind, this is my personal directory]:
+Set your current Rdir **[Keep in mind, this is my personal directory]**:
 
 ```working_dir <- path.expand("~/Documents/programs/R/new_proj/tutorial_3")```
 
