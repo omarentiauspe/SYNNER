@@ -110,7 +110,9 @@ The step below will import the tree into R, containing only node labels, as tip 
 If you want to visualize the ape node values, use the code below.
 
 ```tree <- read.tree("OUTPUT_TREE.tre")```
+
 ```plot(tree, main = "Phylogenetic Tree with Node Values")```
+
 ```nodelabels()  # Annotates nodes with labels (e.g., bootstrap values)```
 
 # 8. Transfer node labels #
@@ -118,13 +120,17 @@ If you want to visualize the ape node values, use the code below.
 This step will allow you to transfer your TNT node labels into the original newick tree, which can be read by ape and manipulated within R.
 
 ```tree_ml <- read.tree("tree.tre")```
+
 ```tree_tnt <- read.tree("OUTPUT_TREE.tre")```
+
 ```node_table <- compare_tree_nodes(tree_ml, tree_tnt)```
+
 ```print(node_table)```
 
 Now, based on this table, transfer node labels.
 
 ```tree_ml_with_labels <- transfer_node_labels(tree_ml, node_table)```
+
 ```plot(tree_ml_with_labels, show.node.label = TRUE)```
 
 # 9. Plotting # 
