@@ -1,5 +1,6 @@
 # SYNNER
-SYNNER: an R package for handling and plotting TNT-optimized phenotypic characters on phylogenetic trees
+**SYNNER: an R package for handling and plotting TNT-optimized phenotypic characters on phylogenetic trees**
+Entiauspe-Neto, O.M.
 ![image](https://github.com/omarentiauspe/SYNNER/blob/main/SYNNER.png)
 # RUNNING SYNNER
 
