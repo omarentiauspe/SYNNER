@@ -138,9 +138,15 @@ Now, based on this table, transfer node labels.
 In this final step, we will use a function to plot our phylogenetic tree with optimized phenotypic characters. They will be optimized as either "apomorphic" or "homoplastic", depending on how many times
 they appear on your topology. As you will see, this function has several parameters for user customization.
 
-```plot_tree_with_synapomorphies(tree_ml_with_labels, adjusted_df, species_col = "Species",```
+```plot_tree_with_synapomorphies(tree_ml_with_labels, #Phylogenetic tree with TNT labels```
 
-```branch_scaling_factor = 0.2, plot_width = 80, plot_height = 80,```
+```adjusted_df, #Adjusted dataframe, modified from SYNNER-LOG.txt```
+
+```species_col = "Species", #Species object ```
+
+```branch_scaling_factor = 0.2, #Parameter for elongating or reducing branch lenght```
+
+```plot_width = 80, plot_height = 80, #Parameter for output PDF size```
 
 ```circle_size_factor = 0.008,  # Smaller circles for large plots```
 
