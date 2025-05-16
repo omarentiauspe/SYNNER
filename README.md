@@ -4,7 +4,7 @@ Written by Omar M. Entiauspe-Neto
 
 ![image](https://github.com/omarentiauspe/SYNNER/blob/main/SYNNER.png)
 # RUNNING SYNNER
-SYNNER requires TNT, R, and the R packages "ape" and "dplyr". For tutorial use, see the "Guide" folder.
+SYNNER requires TNT, R, and the R packages "ape" and "dplyr". For tutorial use, see the ["Guide" folder here](https://github.com/omarentiauspe/SYNNER/tree/main/Guide.).
 
 # DESCRIPTION
 
