@@ -1,6 +1,6 @@
 # SYNNER
 SYNapomorphyNodeplottER
-
+![image](https://github.com/omarentiauspe/SYNNER/blob/main/SYNNER.png)
 # RUNNING SYNNER
 
 # DESCRIPTION
