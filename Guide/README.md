@@ -142,3 +142,8 @@ they appear on your topology. As you will see, this function has several paramet
                               pdf_output = "phylogeny_with_characters.pdf")```
 
 
+# 10. Your output #
+
+As you can see below, you will have optimized phenotypic characters plotted over branches. These plots can be customized, and will make the branch grow horizontally as they are plotted.
+
+![image](https://github.com/omarentiauspe/SYNNER/blob/main/Guide/phylogeny_with_characters.jpg)
