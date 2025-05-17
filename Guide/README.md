@@ -174,4 +174,4 @@ As you can see below, you will have optimized phenotypic characters plotted over
 file, ```character_types.csv```, will also display your characters, the state they were, the state they became, if they are homoplastic or apomorphic, and how many times they appear. On purpose, one
 of the tip labels on our topology differs from the one in the phenotypic matrix (see if you can find it). It is optimized with zero characters, so it means it was correctly read.
 
-![image](https://github.com/omarentiauspe/SYNNER/blob/main/Guide/phylogeny_with_characters.jpg)
+![image](https://github.com/omarentiauspe/SYNNER/blob/main/Guide/phylogeny_with_characters2.jpg)
