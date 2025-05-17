@@ -94,6 +94,8 @@ The steps below need to be executed within R environment.
 
 This function will read within one of the output files, namely ```SYNNER-LOG.txt```, and extract the optimized phenotypic characters into an R-tibble.
 
+Set your SYNNER-LOG directory **[Keep in mind, this is my personal directory]**:
+
 ```file_path <- "~/Documents/programs/R/new_proj/tutorial_3/SYNNER-LOG.txt"```
 
 ```synapomorphy_df <- parse_synapomorphies(file_path)```
