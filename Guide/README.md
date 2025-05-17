@@ -173,7 +173,6 @@ they appear on your topology. As you will see, this function has several paramet
 # 10. Your output #
 
 As you can see below, you will have optimized phenotypic characters plotted over branches. These plots can be customized, and will make the branch grow horizontally as they are plotted. An additional
-file, ```character_types.csv```, will also display your characters, the state they were, the state they became, if they are homoplastic or apomorphic, and how many times they appear. On purpose, one
-of the tip labels on our topology differs from the one in the phenotypic matrix (see if you can find it). It is optimized with zero characters, so it means it was correctly read.
+file, ```character_types.csv```, will also display your characters, the state they were, the state they became, if they are homoplastic or apomorphic, and how many times they appear. All functions used by SYNNER are annotated and (mostly) modular; feel free to inspect our .Rfiles and modify them to your own needs.
 
 ![image](https://github.com/omarentiauspe/SYNNER/blob/main/Guide/phylogeny_with_characters2.jpg)
