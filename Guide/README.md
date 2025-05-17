@@ -33,7 +33,7 @@ After downloading the two files, set your directory, load SYNNER and its two dep
 
 Setting the directory **[Keep in mind, this is my personal directory]**:
 
-``` setwd("~/Documents/programs/R/new_proj/tutorial_2")``` 
+``` setwd("~/Documents/programs/R/new_proj/tutorial_3")``` 
 
 Loading libraries:
 
