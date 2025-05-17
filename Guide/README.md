@@ -159,7 +159,7 @@ they appear on your topology. As you will see, this function has several paramet
 
 ```circle_size_factor = 0.009,```        ```# Smaller circles for large plots```
 
-```label_offset = +1.2,```        ```# Place labels below circles```
+```label_offset = +1.2,```        ```# Place labels above (+) or below (-) circles```
 
 ```circle_text_size_factor = 1.6,```        ```# Default size for text inside circles```
 
