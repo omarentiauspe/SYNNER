@@ -94,6 +94,8 @@ The steps below need to be executed within R environment.
 
 This function will read within one of the output files, namely ```SYNNER-LOG.txt```, and extract the optimized phenotypic characters into an R-tibble.
 
+```file_path <- "~/Documents/programs/R/new_proj/tutorial_3/SYNNER-LOG.txt"```
+
 ```synapomorphy_df <- parse_synapomorphies(file_path)```
 
 # 5. Adjust dataset #
@@ -151,19 +153,19 @@ they appear on your topology. As you will see, this function has several paramet
 
 ```species_col = "Species",```        ```#Species object ```
 
-```branch_scaling_factor = 0.2,```        ```#Parameter for elongating or reducing branch lenght```
+```branch_scaling_factor = 0.4,```        ```#Parameter for elongating or reducing branch lenght```
 
-```plot_width = 80, plot_height = 80,```        ```#Parameter for output PDF size```
+```plot_width = 20, plot_height = 15,```        ```#Parameter for output PDF size```
 
-```circle_size_factor = 0.008,```        ```# Smaller circles for large plots```
+```circle_size_factor = 0.009,```        ```# Smaller circles for large plots```
 
-```label_offset = +1.6,```        ```# Place labels below circles```
+```label_offset = +1.2,```        ```# Place labels below circles```
 
-```circle_text_size_factor = 5.8,```        ```# Default size for text inside circles```
+```circle_text_size_factor = 1.6,```        ```# Default size for text inside circles```
 
-```label_text_size_factor = 5.8,```        ```# Slightly larger text for state labels```
+```label_text_size_factor = 1.2,```        ```# Slightly larger text for state labels```
 
-```tip_label_size_factor = 5.0,```        ```# Reduce tip label size for dense trees```
+```tip_label_size_factor = 1.5,```        ```# Reduce tip label size for dense trees```
 
 ```pdf_output = "phylogeny_with_characters.pdf")```        ```#Output PDF```
 
