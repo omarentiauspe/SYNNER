@@ -155,17 +155,17 @@ they appear on your topology. As you will see, this function has several paramet
 
 ```species_col = "Species",```        ```#Species object ```
 
-```branch_scaling_factor = 0.4,```        ```#Parameter for elongating or reducing branch lenght```
+```branch_scaling_factor = 0.45,```        ```#Parameter for elongating or reducing branch lenght```
 
 ```plot_width = 20, plot_height = 15,```        ```#Parameter for output PDF size```
 
-```circle_size_factor = 0.009,```        ```# Smaller circles for large plots```
+```circle_size_factor = 0.010,```        ```# Smaller circles for large plots```
 
 ```label_offset = +1.2,```        ```# Place labels above (+) or below (-) circles```
 
-```circle_text_size_factor = 1.6,```        ```# Default size for text inside circles```
+```circle_text_size_factor = 1.5,```        ```# Default size for text inside circles```
 
-```label_text_size_factor = 1.2,```        ```# Slightly larger text for state labels```
+```label_text_size_factor = 1.5,```        ```# Slightly larger text for state labels```
 
 ```tip_label_size_factor = 1.5,```        ```# Reduce tip label size for dense trees```
 
