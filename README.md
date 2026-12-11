@@ -2,6 +2,8 @@
 
 **Optimize morphological characters on a phylogenetic tree and plot the changes (apomorphies) on it.**
 
+![image](https://github.com/omarentiauspe/SYNNER/blob/main/SYNNER.png)
+
 SYNNER (SYNapomorphy braNch plottER) is an R package that provides a pipeline native algorithms for character parsing, optimization, and visualization. The package handles character matrices and trees, runs a native or TNT analysis for character optimization, and classifies and processes the output for a graphical representation. A Shiny-based graphical user interface (GUI) allows users to interact with the pipeline without command-line R scripting. Outputs include editable matrices, individual character tracing, and high-resolution .pdf and .png figures suitable for scientific publication, with expanded control over graphic elements such as branch subsampling, plot size, and legend display. 
 
 Two ways to optimize:
