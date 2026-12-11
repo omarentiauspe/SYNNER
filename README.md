@@ -2,7 +2,7 @@
 
 [![language](https://img.shields.io/badge/language-R-1f65b7?logo=r&logoColor=white)](https://www.r-project.org/)
 [![author](https://img.shields.io/badge/author-O.M.%20Entiauspe--Neto-0a7bbb?logo=googlescholar&logoColor=white)](https://scholar.google.com/citations?user=Wxmqr_wAAAAJ&hl=en&oi=ao)
-[![license](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
+[![license](https://img.shields.io/badge/license-AGPL--3.0-2ea44f)](LICENSE)
 
 ![SYNNER](SYNNER.png)
 
