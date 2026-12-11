@@ -64,6 +64,9 @@ Two datasets ship with the package (`inst/extdata`): Test data 1 and Test data 2
 ```r
 library(SYNNER)
 
+# Use the point-and-click interface: tick "Use packaged test data" in Step 1
+run_shiny()
+
 # Test data 1 shipped with the package (14 taxa, 785 characters)
 tree_file   <- system.file("extdata", "test_tree.tre",   package = "SYNNER")
 matrix_file <- system.file("extdata", "test_matrix.phy", package = "SYNNER")
@@ -93,8 +96,6 @@ tr <- trace_character(su, 12, mode = "all")   # "all", "acctran" or "deltran"
 tr$length; tr$ci; tr$ri; tr$changes
 plot_character_trace(tr)
 
-# 4. Or use the point-and-click interface: tick "Use packaged test data" in Step 1
-run_shiny()
 ```
 
 With your own data, replace `tree_file` and `matrix_file` with the paths to your files. The same pipeline with TNT:
