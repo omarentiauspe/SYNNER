@@ -59,7 +59,7 @@ Two datasets ship with the package (`inst/extdata`): Test data 1 and Test data 2
 
 ---
 
-## Quick start
+## Quick start - Graphic User Interface
 
 ```r
 library(SYNNER)
@@ -73,8 +73,14 @@ run_shiny()
 
 # 3. Click on "Run Native Optimization".
 
-# 4. On "Step 6", click on "Generate Plot". 
+# 4. On "Step 6", click on "Generate Plot".
+```
 
+## Quick start - Command-line 
+
+```r
+# For a command-line implementation, follow the pipeline below.
+library(SYNNER)
 # Test data 1 shipped with the package (14 taxa, 785 characters)
 tree_file   <- system.file("extdata", "test_tree.tre",   package = "SYNNER")
 matrix_file <- system.file("extdata", "test_matrix.phy", package = "SYNNER")
