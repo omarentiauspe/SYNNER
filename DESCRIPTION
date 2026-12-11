@@ -1,0 +1,27 @@
+Package: SYNNER
+Title: SYNNER: Handling and Plotting Optimized Phenotypic
+        Characters on Phylogenetic Trees, with a Native Parsimony
+        Optimizer or TNT
+Version: 1.0.6
+Authors@R: 
+    person("Omar M.", "Entiauspe-Neto", , "entiauspe@usp.br", role = c("aut", "cre"),
+           comment = c(affiliation = "Universidade de São Paulo, Instituto de Biociências"))
+Description: Optimizes morphological characters over phylogenetic trees and
+    plots the resulting character changes (synapomorphies). Shows the phenotypic
+    matrix and traces the history of each character over the tree, one by one.
+    The matrix can be edited (states, added/removed characters,
+    names of characters and states) and exported as Phylip. Optimization can be
+    done with TNT ("apo") or with a native parsimony optimizer written in R that
+    is exact on bifurcating and polytomous trees, supports true ACCTRAN
+    and DELTRAN resolution of ambiguous changes, and can root the tree on an outgroup.
+License: MIT
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Depends: R (>= 3.5.0), ape, dplyr, shiny, tidyr, tibble
+Imports: graphics, grDevices, utils
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
+RoxygenNote: 7.3.1
+NeedsCompilation: no
+Author: Omar M. Entiauspe-Neto [aut, cre] (Universidade de São Paulo, Instituto de Biociências)
+Maintainer: Omar M. Entiauspe-Neto <entiauspe@usp.br>
