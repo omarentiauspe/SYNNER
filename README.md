@@ -163,7 +163,7 @@ In Step 2, *Edit mode* lets you:
 - name characters and states; names appear in tooltips, tables, plot titles and legends;
 - undo, or reset all edits.
 
-Your files are never modified. Edits live in the session and are used by every trace, table and PDF in Step 2. Export the result with *Export matrix* (Phylip) and *Export matrix data* (character and state names, `.csv`). *Import matrix data* restores the names in a later session. The same operations exist in R: `matrix_set_state()`, `matrix_add_character()`, `matrix_remove_character()`, `matrix_set_char_name()`, `matrix_set_state_name()`, `write_phylip_matrix()`.
+Edits live in the session and are used by every trace, table and PDF in Step 2. Export the result with *Export matrix* (Phylip) and *Export matrix data* (character and state names, `.csv`). *Import matrix data* restores the edited character states and names in a later session. The same operations exist in R: `matrix_set_state()`, `matrix_add_character()`, `matrix_remove_character()`, `matrix_set_char_name()`, `matrix_set_state_name()`, `write_phylip_matrix()`. This allows users to continuously work on phenotypic matrices within R environment. 
 
 ---
 
