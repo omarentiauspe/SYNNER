@@ -142,3 +142,5 @@ Edits live in the session and are used by every trace, table and PDF in Step 2. 
 - **Per-character PDFs.** One character or all characters (one page each) from Step 2.
 
 Printing all 785 characters on one A4 tree is rarely legible. For large matrices, plot a subset or extract a clade, and use the per-character traces as supplementary material.
+
+![Example output of SYNNER on Test data 1](figure_github_1.jpg)
