@@ -18,7 +18,7 @@ Main features:
 
 ## Scope
 
-SYNNER **does not search for trees**. It optimizes characters on a topology you supply (from TNT, MrBayes, IQ-TREE, RAxML or elsewhere).
+SYNNER **does not search for trees**. It optimizes characters on a topology you supply (from TNT, MrBayes, IQ-TREE, RAxML or elsewhere). Topologies should not have branch lengths. 
 
 | | |
 |---|---|
