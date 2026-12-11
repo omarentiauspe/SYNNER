@@ -45,4 +45,4 @@ For detailed tutorials and examples, please refer to the [Guide](Guide/README.md
 
 ## License
 
-SYNNER is released under the [MIT License](LICENSE).
+SYNNER is released under the [Affero General Public License (AGPL) ](LICENSE).
