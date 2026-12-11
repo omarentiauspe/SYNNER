@@ -182,8 +182,8 @@ Printing all 785 characters on one A4 tree is rarely legible. For large matrices
 
 Entiauspe-Neto, O.M. (2025). *SYNNER: an R/Shiny package for parsimony character optimization.* Under review at Evolutionary Bioinformatics. https://github.com/omarentiauspe/SYNNER
 
-If you use the TNT route, also cite TNT:
-Goloboff, P.A., Farris, J.S. & Nixon, K.C. (2008). TNT, a free program for phylogenetic analysis. *Cladistics* 24: 774-786.
+The TNT pipeline should also cite:
+Goloboff, P. A., & Morales, M. E. (2023). TNT version 1.6, with a graphical interface for MacOS and Linux, including new routines in parallel. *Cladistics*, 39(2), 144-153.
 
 ## License
 
