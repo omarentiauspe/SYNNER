@@ -64,7 +64,7 @@ Two datasets ship with the package (`inst/extdata`): Test data 1 and Test data 2
 ```r
 library(SYNNER)
 
-# Use the point-and-click interface: tick "Use packaged test data" in Step 1
+# Open the Graphic User Interface with Shiny
 run_shiny()
 
 # 1. On "Step 1", select "Native MP" under Optimization Method.
