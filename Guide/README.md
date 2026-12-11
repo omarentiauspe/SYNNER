@@ -143,5 +143,8 @@ Edits live in the session and are used by every trace, table and PDF in Step 2. 
 
 Printing all 785 characters on one A4 tree is rarely legible. For large matrices, plot a subset or extract a clade, and use the per-character traces as supplementary material.
 
-**Example output of a SYNNER Minimum Parsimony Reconstruction analysis on Test data 1**
 ![Example output of SYNNER on Test data 1](figure_github_1.jpg)
+<p align="center">
+  <img src="figure_github_1.jpg" alt="Example output of SYNNER on Test data 1" width="800"><br>
+  <em>Figure 1. Character changes plotted on the tree with SYNNER (Test data 1).</em>
+</p>
