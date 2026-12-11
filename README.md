@@ -1,15 +1,13 @@
 # SYNNER
 
-**Optimize morphological characters on a phylogenetic tree and plot the changes (synapomorphies) on it.**
+**Optimize morphological characters on a phylogenetic tree and plot the changes (apomorphies) on it.**
 
-SYNNER takes a phenotypic matrix and a tree, works out where each character changes, and draws the result as publication-ready figures. You can run it from R or through a point-and-click Shiny app.
+SYNNER (SYNapomorphy braNch plottER) is an R package that provides a pipeline native algorithms for character parsing, optimization, and visualization. The package handles character matrices and trees, runs a native or TNT analysis for character optimization, and classifies and processes the output for a graphical representation. A Shiny-based graphical user interface (GUI) allows users to interact with the pipeline without command-line R scripting. Outputs include editable matrices, individual character tracing, and high-resolution .pdf and .png figures suitable for scientific publication, with expanded control over graphic elements such as branch subsampling, plot size, and legend display. 
 
 Two ways to optimize:
 
 - **Native** – a parsimony optimizer written in R. No other software needed.
 - **TNT** – runs TNT (`apo`) for you and reads its output. Needs a TNT binary.
-
-By Omar M. Entiauspe-Neto.
 
 ---
 
@@ -72,48 +70,8 @@ Title, size, node labels, legend, ladderized tree, branch scaling, text sizes, a
 
 ---
 
-## Use it from R
-
-Same pipeline, no app:
-
-```r
-library(SYNNER)
-
-# 1-5. Optimize (native; add ambiguous = "acctran" or "deltran", and outgroup = "taxon")
-r <- synner_optimize("tree.tre", "matrix.phy", method = "native")
-
-# ...or with TNT
-r <- synner_optimize("tree.tre", "matrix.phy", method = "tnt", tnt_path = "/path/to/tnt")
-
-# 6. Plot the changes on the tree
-plot_tree_with_synapomorphies(r$tree, r$changes, pdf_output = "out.pdf",
-                              show_node_labels = TRUE, plot_title = "My tree")
-
-# Trace one character (Step 2)
-su <- trace_setup("tree.tre", "matrix.phy", outgroup = "Taxon_name", char_base = 1)
-tr <- trace_character(su, 12, mode = "all")   # or "acctran", "deltran"
-plot_character_trace(tr)
-```
-
-Edit a matrix from R: `read_morpho_matrix()`, `matrix_set_state()`, `matrix_add_character()`, `matrix_remove_character()`, `matrix_set_char_name()`, `matrix_set_state_name()`, `write_phylip_matrix()`.
-
-The manual TNT steps are also available as functions: `create_tnt_files()`, `write_tnt_script()`, `run_tnt()`, `parse_synapomorphies()`, `adjust_node_numbers()`, `clean_tagged_tree()`, `process_tree_file()`, `transfer_node_labels()`.
-
----
-
-## Notes
-
-- The native optimizer is exact on bifurcating and polytomous trees and handles polymorphisms, `?` and `-`.
-- Tree length does not depend on the root. The outgroup only changes where changes sit near the root.
-- Letter states are not supported; use digits `0`-`9`.
-- The TNT route needs a TNT binary and has not been run in automated tests.
-- Tests: `devtools::test()`.
-- Make your own test data: `Rscript inst/scripts/generate_test_data.R --ntaxa 14 --nchars 785 --outdir sim`.
-
----
-
 ## Citation
 
-Entiauspe-Neto, O.M. (2025). *SYNNER: an R/Shiny package for parsimony character optimization* GitHub: https://github.com/omarentiauspe/SYNNER
+Entiauspe-Neto, O.M. (2025). *SYNNER: an R/Shiny package for parsimony character optimization*. Under Review at Evolutionary Bioinformatics. GitHub: https://github.com/omarentiauspe/SYNNER
 
 License: MIT
