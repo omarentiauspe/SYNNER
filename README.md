@@ -67,6 +67,14 @@ library(SYNNER)
 # Use the point-and-click interface: tick "Use packaged test data" in Step 1
 run_shiny()
 
+# 1. On "Step 1", select "Native MP" under Optimization Method.
+
+# 2. Click on "Use packaged test data".
+
+# 3. Click on "Run Native Optimization".
+
+# 4. On "Step 6", click on "Generate Plot". 
+
 # Test data 1 shipped with the package (14 taxa, 785 characters)
 tree_file   <- system.file("extdata", "test_tree.tre",   package = "SYNNER")
 matrix_file <- system.file("extdata", "test_matrix.phy", package = "SYNNER")
