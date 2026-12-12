@@ -140,7 +140,7 @@ Edits live in the session and are used by every trace, table and PDF in Step 2. 
 - **Figure.** `plot_tree_with_synapomorphies()` writes a PDF (`pdf_output`). Adjustable: title, width and height, branch scaling, circle and text sizes, node labels, legend, ladderizing, and extraction of a single clade (`extract_node`). It uses base R graphics, so you can open another device (for example `png()`) before calling it.
 - **Per-character PDFs.** One character or all characters (one page each) from Step 2.
 
-Printing all 785 characters on one A4 tree is rarely legible. For large matrices, plot a subset or extract a clade, and use the per-character traces as supplementary material.
+For large matrices, plot a subset or extract a clade, and use the per-character traces as supplementary material.
 
 <p align="center">
   <img src="figure_github_1.jpg" alt="Example output of SYNNER on Test data 1" width="800"><br>
