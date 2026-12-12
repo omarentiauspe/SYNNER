@@ -121,7 +121,6 @@ SYNNER writes `matrix.tnt`, `tree.tnt` and a script that calls TNT's `apo` on yo
 - TNT roots on the first terminal of its matrix. With an outgroup, SYNNER moves it to the first row and re-roots the tree on it (a single terminal only).
 - `ambiguous` has no effect on this route; the listing is whatever TNT reports.
 - The trace view (Step 2) always uses the native optimizer.
-- The TNT route requires a TNT binary and was not run in the automated tests.
 
 ## Matrix editing
 
