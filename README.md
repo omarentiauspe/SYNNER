@@ -1,4 +1,4 @@
-# SYNNER: Optimizing and plotting morphological character changes on phylogenetic trees
+# SYNNER: Optimizing, classifying and plotting character state changes on phylogenetic trees
 
 [![language](https://img.shields.io/badge/language-R-1f65b7?logo=r&logoColor=white)](https://www.r-project.org/)
 [![author](https://img.shields.io/badge/author-O.M.%20Entiauspe--Neto-0a7bbb?logo=googlescholar&logoColor=white)](https://scholar.google.com/citations?user=Wxmqr_wAAAAJ&hl=en&oi=ao)
@@ -6,7 +6,7 @@
 
 ![SYNNER](SYNNER.png)
 
-**SYNNER** (SYNapomorphy braNch plottER) is an R package to map discrete morphological characters onto a fixed phylogenetic topology and plot the resulting changes (apomorphies). It includes (1) a native parsimony optimizer written in R, with all-MPR, ACCTRAN and DELTRAN reconstructions, or an interface to TNT (`apo`); (2) tracing of individual characters, with tree length, CI and RI; (3) editing and export of phenotypic matrices; and (4) publication-ready PDF figures. Every step runs from R or from a Shiny graphical interface.
+**SYNNER** (SYNapomorphy braNch plottER) is an R package to map discrete phenotypic characters onto a fixed phylogenetic topology and plot the resulting character state changes changes (apomorphies). It includes (1) a native parsimony optimizer written in R, with all-MPR, ACCTRAN and DELTRAN reconstructions, or an interface to TNT (`apo`); (2) tracing of individual characters, with tree length, CI and RI; (3) editing and export of phenotypic matrices; and (4) publication-ready PDF figures. Every step runs from R or from a Shiny graphical interface.
 
 Copyright (c) Omar M. Entiauspe-Neto 2026
 
