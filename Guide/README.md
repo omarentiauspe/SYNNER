@@ -30,6 +30,7 @@ Two datasets ship with the package (`inst/extdata`): Test data 1 and Test data 2
 ```r
 library(SYNNER)
 
+# Set your working directory
 # Open the graphical interface (Shiny)
 run_shiny()
 ```
