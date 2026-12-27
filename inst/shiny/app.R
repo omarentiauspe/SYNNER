@@ -16,6 +16,13 @@ working_dir_all <- function(input) {
   if (is.null(d) || length(d) != 1 || is.na(d) || !nzchar(trimws(d))) initial_wd else d
 }
 
+# The R session may still hold an older SYNNER in memory after an update: this screen would then call
+# old functions (e.g. "Unknown taxon: 234567" when typing on several cells). Stop with a clear message.
+if (utils::compareVersion(as.character(getNamespaceVersion("SYNNER")), "1.0.9") < 0)
+  stop("An older SYNNER (", getNamespaceVersion("SYNNER"), ") is still loaded in this R session. ",
+       "Restart R (RStudio: Session > Restart R), then run library(SYNNER) and run_shiny() again.",
+       call. = FALSE)
+
 # Matrix and tree chosen in Step 1: the uploaded files, or the packaged test data (inst/extdata).
 # Used by Step 1 and by the "Step 2: Matrix & Trace" tab, so both always look at the same files.
 # Each returns NULL (nothing chosen yet) or a list with $datapath and $name.
@@ -300,43 +307,138 @@ ui_step7 <- function() {
 }
 
 # JavaScript of the matrix window. A click selects the character (matrix_char_click). In Edit mode
-# (wrapper has class "editable") a click on a cell turns it into a text box: Enter or leaving the box
-# saves (matrix_cell_edit), Esc cancels. The server redraws the table; the scroll position is kept.
+# (wrapper has class "editable") cells are selected like in a spreadsheet (click, drag, Shift, Ctrl/Cmd;
+# dragging over taxon names picks those taxa in the highlighted characters). Typing a state sends all the
+# selected cells at once (matrix_cells_set). Use only single quotes inside this string.
 matrix_js <- "
-window.synnerClick = function(ev) {
-  var t = ev.target.closest('[data-c]'); if (!t) return;
-  var c = parseInt(t.getAttribute('data-c'));
-  Shiny.setInputValue('matrix_char_click', c, {priority: 'event'});
-  var box = t.closest('.synner-mx');
-  if (t.tagName !== 'TD' || !box || !box.classList.contains('editable') || t.querySelector('input')) return;
-  var tr = t.closest('tr'), old = t.textContent, done = false;
-  var inp = document.createElement('input');
-  inp.type = 'text'; inp.value = old; inp.className = 'synner-cell-input'; inp.maxLength = 14;
+window.synnerCells = new Set();          // selected cells, as 'row:character'
+window.synnerAnchor = null;
+window.synnerDrag = null;
+window.synnerKeep = false;              // keep the selection across the redraw after a typed edit
+function synnerBox() { var b = document.querySelector('.synner-mx'); return b && b.classList.contains('editable') ? b : null; }
+function synnerKey(td) { return td.parentNode.getAttribute('data-t') + ':' + td.getAttribute('data-c'); }
+function synnerPaint() {
+  var b = synnerBox();
+  document.querySelectorAll('.synner-mx td').forEach(function(td) {
+    td.classList.toggle('pick', !!b && window.synnerCells.has(synnerKey(td))); });
+  var info = document.getElementById('synner-cellinfo'), n = window.synnerCells.size;
+  if (info) info.textContent = b && n ? n + (n === 1 ? ' cell' : ' cells') +
+    ' selected: type 0-9, ? or - to set; Enter or [ for a polymorphism; Esc to clear.' : '';
+}
+function synnerClear() { window.synnerCells.clear(); window.synnerAnchor = null; synnerPaint(); }
+// rectangle between two cells; dragging over taxon names uses the highlighted character columns
+function synnerRect(from, to) {
+  var b = synnerBox(); if (!b) return [];
+  var t1 = Math.min(from.t, to.t), t2 = Math.max(from.t, to.t), cols;
+  if (from.c === null) {
+    var h = document.getElementById('synner-cols');
+    cols = h ? h.getAttribute('data-cols').split(',') : [];
+  } else {
+    cols = [];
+    var c2 = to.c === null ? from.c : to.c;
+    for (var c = Math.min(from.c, c2); c <= Math.max(from.c, c2); c++) cols.push(String(c));
+  }
+  var out = [];
+  for (var t = t1; t <= t2; t++) cols.forEach(function(c) {
+    if (b.querySelector('tr[data-t=' + CSS.escape(String(t)) + '] td[data-c=' + CSS.escape(c) + ']')) out.push(t + ':' + c); });
+  return out;
+}
+function synnerAt(el) {
+  var cell = el && el.closest ? el.closest('.synner-mx tbody td, .synner-mx tbody th.tx') : null;
+  if (!cell) return null;
+  return {t: parseInt(cell.parentNode.getAttribute('data-t')),
+          c: cell.tagName === 'TD' ? parseInt(cell.getAttribute('data-c')) : null, el: cell};
+}
+function synnerExtend(to) {
+  var d = window.synnerDrag;
+  window.synnerCells = new Set(d.base);
+  synnerRect(d.from, to).forEach(function(k) { if (d.remove) window.synnerCells.delete(k); else window.synnerCells.add(k); });
+  synnerPaint();
+}
+function synnerSend(value) {
+  var b = synnerBox(); if (!b || !window.synnerCells.size) return;
+  var t = [], c = [];
+  window.synnerCells.forEach(function(k) { var p = k.split(':'); t.push(parseInt(p[0])); c.push(parseInt(p[1])); });
+  window.synnerScroll = [b.scrollLeft, b.scrollTop]; window.synnerKeep = true;
+  setTimeout(function() { window.synnerScroll = null; }, 4000);
+  Shiny.setInputValue('matrix_cells_set', {t: t, c: c, v: value, r: Math.random()}, {priority: 'event'});
+}
+// text box for values longer than one key, such as [01]
+function synnerType(td, start) {
+  if (!td || td.querySelector('input')) return;
+  var old = td.textContent, done = false, inp = document.createElement('input');
+  inp.type = 'text'; inp.value = start; inp.className = 'synner-cell-input'; inp.maxLength = 14;
   inp.setAttribute('autocomplete', 'off'); inp.setAttribute('spellcheck', 'false');
-  t.textContent = ''; t.appendChild(inp); inp.focus(); inp.select();
+  td.textContent = ''; td.appendChild(inp); inp.focus();
   function finish(commit) {
     if (done) return; done = true;
     var v = inp.value.trim();
-    t.textContent = old;
-    if (commit && v !== old) {
-      window.synnerScroll = [box.scrollLeft, box.scrollTop];
-      setTimeout(function() { window.synnerScroll = null; }, 4000);
-      Shiny.setInputValue('matrix_cell_edit',
-        {c: c, t: parseInt(tr.getAttribute('data-t')), v: v, r: Math.random()}, {priority: 'event'});
-    }
+    td.textContent = old;
+    if (commit && v) synnerSend(v);
   }
   inp.addEventListener('keydown', function(e) {
+    e.stopPropagation();
     if (e.key === 'Enter') { e.preventDefault(); finish(true); }
     else if (e.key === 'Escape') { e.preventDefault(); finish(false); }
   });
   inp.addEventListener('blur', function() { finish(true); });
-  inp.addEventListener('click', function(e) { e.stopPropagation(); });
+}
+document.addEventListener('mousedown', function(ev) {
+  if (ev.button !== 0 || ev.target.classList.contains('synner-cell-input')) return;
+  var b = synnerBox();
+  if (!b || !b.contains(ev.target)) { window.synnerKeep = false; synnerClear(); return; }
+  var at = synnerAt(ev.target);
+  if (!at) { if (ev.target.closest('thead th')) synnerClear(); return; }
+  ev.preventDefault();
+  if (document.activeElement) document.activeElement.blur();
+  var add = ev.ctrlKey || ev.metaKey;
+  var from = ev.shiftKey && window.synnerAnchor ? window.synnerAnchor : {t: at.t, c: at.c};
+  var k = at.c === null ? null : at.t + ':' + at.c;
+  window.synnerDrag = {from: from, base: add ? Array.from(window.synnerCells) : [],
+                       remove: add && k !== null && window.synnerCells.has(k)};
+  window.synnerAnchor = from;
+  synnerExtend(at);
+});
+document.addEventListener('mouseover', function(ev) {
+  if (!window.synnerDrag) return;
+  var at = synnerAt(ev.target); if (at) synnerExtend(at);
+});
+document.addEventListener('mouseup', function() { window.synnerDrag = null; });
+document.addEventListener('dblclick', function(ev) {
+  var at = synnerBox() && synnerAt(ev.target);
+  if (at && at.c !== null) synnerType(at.el, '');
+});
+document.addEventListener('keydown', function(e) {
+  var b = synnerBox();
+  if (!b || !b.offsetParent || !window.synnerCells.size || e.ctrlKey || e.metaKey) return;
+  if (e.target.closest && e.target.closest('input, textarea, select, button, .modal')) return;
+  if (e.key === 'Escape') { synnerClear(); return; }
+  if (/^[0-9?-]$/.test(e.key)) { e.preventDefault(); synnerSend(e.key); }
+  else if (e.key === 'Enter' || e.key === '[') {
+    e.preventDefault();
+    synnerType(b.querySelector('td.pick'), e.key === '[' ? '[' : '');
+  }
+});
+window.synnerClick = function(ev) {
+  var t = ev.target.closest('[data-c]'); if (!t || ev.target.classList.contains('synner-cell-input')) return;
+  var c = parseInt(t.getAttribute('data-c'));
+  var box = t.closest('.synner-mx');
+  if (box && box.classList.contains('editable') && t.tagName === 'TH') {
+    var multi = document.getElementById('edit_multi');
+    var toggle = ev.ctrlKey || ev.metaKey || (multi && multi.checked);
+    var range = ev.shiftKey;
+    Shiny.setInputValue('matrix_char_select',
+      {c: c, toggle: !!toggle, range: !!range, r: Math.random()}, {priority: 'event'});
+    if (toggle || range) return;
+  }
+  Shiny.setInputValue('matrix_char_click', c, {priority: 'event'});
 };
 $(document).on('shiny:value', function(e) {
   if (e.name !== 'matrix_table') return;
   [0, 60, 200].forEach(function(ms) { setTimeout(function() {
     var s = window.synnerScroll, b = document.querySelector('.synner-mx');
-    if (s && b) { b.scrollLeft = s[0]; b.scrollTop = s[1]; } }, ms); });
+    if (s && b) { b.scrollLeft = s[0]; b.scrollTop = s[1]; }
+    if (window.synnerKeep) synnerPaint(); else synnerClear(); }, ms); });
 });
 "
 
@@ -362,6 +464,9 @@ ui_trace <- function() {
     ".synner-key{display:inline-block;width:11px;height:11px;border:1px solid #444;margin:0 3px -1px 10px}",
     ".synner-matrix td.e{outline:2px solid #2d7ff9;outline-offset:-2px}",
     ".synner-mx.editable td{cursor:cell}",
+    ".synner-mx.editable th.tx{cursor:ns-resize}",
+    ".synner-matrix.colored td.pick,.synner-matrix td.pick{background:#b3d4fc;outline:1px solid #1a5fc4;outline-offset:-1px}",
+    ".synner-mx.editable td,.synner-mx.editable th{-webkit-user-select:none;user-select:none}",
     ".synner-cell-input{width:100%;min-width:2.4em;box-sizing:border-box;border:0;outline:2px solid #2d7ff9;",
     "outline-offset:-2px;text-align:center;font:inherit;padding:0;margin:0;background:#fff;color:#000}",
     ".synner-toggle{font-weight:600}")
@@ -373,9 +478,20 @@ ui_trace <- function() {
         checkboxInput("edit_mode", "Edit mode", FALSE),
         textOutput("edit_status"),
         conditionalPanel("input.edit_mode",
-          helpText("Click a cell, type the new state and press Enter (Esc cancels): a digit 0-9, ? (missing), ",
-                   "- (inapplicable) or a polymorphism such as [01]. Edited cells are outlined in blue. ",
+          helpText("Click or drag over cells (or taxon names), then type a state: a digit 0-9, ? (missing) ",
+                   "or - (inapplicable). It is applied to every selected cell. For a polymorphism such as [01], ",
+                   "type [ or double-click, then press Enter. Edited cells are outlined in blue. ",
                    "Your files are never changed."),
+          helpText(HTML("<b>Select several characters:</b> Ctrl-click (Cmd-click on Mac) adds or removes one, ",
+                        "Shift-click selects a range. Click a column header without a key to start over.")),
+          checkboxInput("edit_multi", "Select several by clicking column headers (no keys, for touch screens)", FALSE),
+          div(style = "font-weight:600;margin-bottom:6px", textOutput("edit_selection")),
+          actionButton("edit_clear_sel", "Clear selection", class = "btn-sm"),
+          br(), br(),
+          textInput("edit_bulk_state", "New state for the selected characters:", ""),
+          selectizeInput("edit_bulk_taxa", "In these taxa (empty = all taxa):", choices = NULL, multiple = TRUE),
+          actionButton("edit_bulk_apply", "Apply to selected", class = "btn-sm"),
+          hr(),
           div(style = "display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px",
               actionButton("edit_add", "Add character after selected", icon = icon("plus"), class = "btn-sm"),
               actionButton("edit_remove", "Remove selected", icon = icon("minus"), class = "btn-sm")),
@@ -456,6 +572,7 @@ ui_trace <- function() {
               checkboxInput("matrix_color", "Colour cells by state", TRUE)),
           uiOutput("matrix_sel_style"),
           uiOutput("matrix_table"),
+          div(id = "synner-cellinfo", style = "color:#1a5fc4;font-weight:600"),
           helpText(HTML("<b>[01]</b> polymorphism &nbsp; <b>?</b> missing &nbsp; <b>-</b> inapplicable. ",
                         "Click a column header or a cell to trace that character below."))
         )
@@ -1329,7 +1446,10 @@ server_trace <- function(input, output, session) {
     if (!is.null(ed) && !is.null(k) && identical(ed$src, k)) ed$mm else orig_mm()
   })
   is_edited <- reactive({ ed <- edited(); !is.null(ed) && identical(ed$src, src_key()) })
-  observeEvent(src_key(), { edited(NULL); history(list()) }, ignoreNULL = FALSE, ignoreInit = TRUE)
+  marked <- reactiveVal(integer())             # characters (positions) multi-selected in Edit mode
+  anchor <- reactiveVal(NULL)                  # start of a Shift-click range
+  clear_marked <- function() { marked(integer()); anchor(NULL) }
+  observeEvent(src_key(), { edited(NULL); history(list()); clear_marked() }, ignoreNULL = FALSE, ignoreInit = TRUE)
   apply_edit <- function(f) {                  # f: matrix -> changed matrix (may stop with a message)
     new <- f(mm())
     history(c(list(edited()), utils::head(history(), 19)))
@@ -1418,10 +1538,15 @@ server_trace <- function(input, output, session) {
                       editable = isTRUE(input$edit_mode))
   })
   output$matrix_sel_style <- renderUI({       # highlight the traced column without redrawing the table
-    x <- tryCatch(cur_char(), error = function(e) NULL); req(x)
-    tags$style(HTML(sprintf(paste0(
+    x <- tryCatch(cur_char(), error = function(e) NULL)
+    m <- marked()
+    if (length(m)) x <- m - 1L + base()       # a multi-selection replaces the single highlight
+    req(length(x))
+    tagList(tags$span(id = "synner-cols", `data-cols` = paste(x, collapse = ",")),
+    tags$style(HTML(paste(sprintf(paste0(
       ".synner-matrix thead th[data-c='%1$d']{background:#f39c12;color:#fff}",
-      ".synner-matrix td[data-c='%1$d']{box-shadow:inset 2px 0 0 #f39c12,inset -2px 0 0 #f39c12}"), x)))
+      ".synner-matrix td[data-c='%1$d']{box-shadow:inset 2px 0 0 #f39c12,inset -2px 0 0 #f39c12}"), x),
+      collapse = ""))))
   })
 
   # ---- trace -------------------------------------------------------------------------------
@@ -1481,39 +1606,93 @@ server_trace <- function(input, output, session) {
     if (is_edited()) paste0("Edited matrix in use: ", sum(m$edited), " cell(s) changed or added, ", m$n_chars, " characters.")
     else "Original matrix (no edits)."
   })
-  # a cell edited in place in the matrix window (Edit mode): the new state arrives as text
-  observeEvent(input$matrix_cell_edit, {
+  # a state typed on the selected cells of the matrix window (Edit mode): one Undo step for all of them
+  observeEvent(input$matrix_cells_set, {
     if (!isTRUE(input$edit_mode)) return()
-    cl <- input$matrix_cell_edit; m <- mm()
-    k <- as.integer(cl$c) - base() + 1L; t <- as.integer(cl$t)
-    if (is.na(k) || is.na(t) || k < 1 || k > m$n_chars || t < 1 || t > length(m$taxa)) return()
-    tryCatch(apply_edit(function(x) SYNNER::matrix_set_state(x, t, k, cl$v)), error = edit_error)
+    cl <- input$matrix_cells_set; m <- mm()
+    t <- as.integer(unlist(cl$t)); k <- as.integer(unlist(cl$c)) - base() + 1L
+    if (!length(t) || length(t) != length(k) || anyNA(t) || anyNA(k) ||
+        any(k < 1 | k > m$n_chars | t < 1 | t > length(m$taxa))) return()
+    tryCatch(apply_edit(function(x) {
+      for (j in unique(k)) x <- SYNNER::matrix_set_state(x, t[k == j], j, cl$v)
+      x
+    }), error = edit_error)
   })
 
-  # add / remove a character
+  # several characters at once
+  selected_set <- function() {                  # the multi-selection, else the traced character
+    m <- marked(); m <- m[m <= mm()$n_chars]
+    if (length(m)) m else { k <- sel_pos(); if (is.na(k)) integer() else k }
+  }
+  numbers_text <- function(pos) {               # c(1,2,3,7) -> "0-2, 6" in the displayed numbering
+    x <- sort(pos) - 1L + base()
+    runs <- split(x, cumsum(c(TRUE, diff(x) != 1)))
+    paste(vapply(runs, function(r) paste(unique(range(r)), collapse = "-"), ""), collapse = ", ")
+  }
+  observeEvent(input$matrix_char_select, {
+    if (!isTRUE(input$edit_mode)) return()
+    s <- input$matrix_char_select; n <- mm()$n_chars
+    k <- as.integer(s$c) - base() + 1L
+    if (is.na(k) || k < 1 || k > n) return()
+    from <- anchor() %||% sel_pos()
+    if (isTRUE(s$range) && !is.na(from) && from <= n) {
+      span <- seq.int(from, k)
+      marked(sort(unique(if (isTRUE(s$toggle)) c(marked(), span) else span)))
+    } else if (isTRUE(s$toggle)) {
+      cur <- selected_set()
+      marked(if (k %in% cur) setdiff(cur, k) else sort(c(cur, k)))
+      anchor(k)
+    } else { marked(integer()); anchor(k) }     # plain header click: back to one character
+  })
+  observeEvent(input$edit_clear_sel, clear_marked())
+  observeEvent(input$edit_mode, if (!isTRUE(input$edit_mode)) clear_marked())
+  output$edit_selection <- renderText({
+    s <- selected_set()
+    if (!length(s)) return("No character selected.")
+    paste0(length(s), if (length(s) == 1) " character" else " characters", " selected: ", numbers_text(s))
+  })
+  taxa_names <- reactive(mm()$taxa)
+  observe(updateSelectizeInput(session, "edit_bulk_taxa", choices = taxa_names(),
+                               selected = intersect(isolate(input$edit_bulk_taxa), taxa_names())))
+  observeEvent(input$edit_bulk_apply, {
+    if (!isTRUE(input$edit_mode)) return()
+    k <- selected_set()
+    if (!length(k)) return(showNotification("Select at least one character first.", type = "error"))
+    taxa <- if (length(input$edit_bulk_taxa)) input$edit_bulk_taxa else mm()$taxa
+    tryCatch(apply_edit(function(m) SYNNER::matrix_set_state(m, taxa, k, input$edit_bulk_state)),
+             error = edit_error)
+  })
+
+  # add / remove characters
   observeEvent(input$edit_add, {
-    n <- mm()$n_chars; k <- sel_pos(); if (is.na(k)) k <- n
+    s <- selected_set(); k <- if (length(s)) max(s) else mm()$n_chars
     tryCatch({
       apply_edit(function(m) SYNNER::matrix_add_character(m, after = k, state = input$edit_new_state))
       pending_char(k + base())                   # the new character sits at position k + 1
+      clear_marked()
     }, error = edit_error)
   })
+  to_remove <- reactiveVal(integer())           # fixed when the confirmation opens
   observeEvent(input$edit_remove, {
-    k <- sel_pos()
-    if (is.na(k)) return(showNotification("Select a character first.", type = "error"))
+    k <- selected_set()
+    if (!length(k)) return(showNotification("Select a character first.", type = "error"))
+    if (length(k) >= mm()$n_chars)
+      return(showNotification("At least one character must remain.", type = "error"))
+    to_remove(k)
     showModal(modalDialog(
-      title = "Remove character?",
-      paste0("Remove character ", k - 1L + base(), " from the matrix? Later characters are renumbered. ",
-             "You can undo this."),
+      title = if (length(k) == 1) "Remove character?" else paste0("Remove ", length(k), " characters?"),
+      paste0("Remove character", if (length(k) > 1) "s", " ", numbers_text(k),
+             " from the matrix? Later characters are renumbered. You can undo this."),
       footer = tagList(modalButton("Cancel"), actionButton("edit_remove_ok", "Remove", class = "btn-danger")),
       easyClose = TRUE))
   })
   observeEvent(input$edit_remove_ok, {
-    k <- sel_pos(); req(k)
-    ok <- tryCatch({
+    k <- to_remove(); req(length(k))
+    tryCatch({
       apply_edit(function(m) SYNNER::matrix_remove_character(m, k))
-      pending_char(min(k, mm()$n_chars) - 1L + base()); TRUE
-    }, error = function(e) { edit_error(e); FALSE })
+      pending_char(min(min(k), mm()$n_chars) - 1L + base())
+      clear_marked(); to_remove(integer())
+    }, error = edit_error)
     removeModal()
   })
 
@@ -1556,12 +1735,12 @@ server_trace <- function(input, output, session) {
   observeEvent(input$edit_undo, {
     h <- history()
     if (!length(h)) return(showNotification("Nothing to undo.", type = "message"))
-    edited(h[[1]]); history(h[-1])
+    edited(h[[1]]); history(h[-1]); clear_marked()
   })
   observeEvent(input$edit_reset, {
     if (!is_edited()) return()
     history(c(list(edited()), utils::head(history(), 19)))
-    edited(NULL)
+    edited(NULL); clear_marked()
   })
 
   # ---- downloads of the matrix -----------------------------------------------------------------

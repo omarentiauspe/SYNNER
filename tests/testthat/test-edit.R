@@ -148,9 +148,9 @@ test_that("the app: add a character, name it, undo, reset (no modal needed)", {
                       edit_new_state = "0", edit_state_pick = "0", edit_state_name = "", edit_char_name = "")
     expect_match(output$matrix_range, "14 taxa x 10 characters")
     expect_match(output$edit_status, "Original matrix")
-    session$setInputs(matrix_cell_edit = list(c = 1, t = 1, v = "[10]", r = 1))   # edited in place, no window
+    session$setInputs(matrix_cells_set = list(c = 1, t = 1, v = "[10]", r = 1))   # edited in place, no window
     expect_match(as.character(output$matrix_table$html), "class='p e' data-c='1'>[01]</td>", fixed = TRUE)
-    session$setInputs(matrix_cell_edit = list(c = 1, t = 1, v = "x", r = 2))      # invalid: ignored
+    session$setInputs(matrix_cells_set = list(c = 1, t = 1, v = "x", r = 2))      # invalid: ignored
     expect_match(as.character(output$matrix_table$html), "class='p e' data-c='1'>[01]</td>", fixed = TRUE)
     session$setInputs(edit_undo = 1)
     expect_match(output$edit_status, "Original matrix")

@@ -65,11 +65,12 @@
 #' Functions that change a matrix read with \code{read_morpho_matrix()} and return
 #' the changed copy (the files on disk are never modified).
 #' \itemize{
-#'   \item \code{matrix_set_state()} sets one cell. \code{value} is a digit 0-9, \code{?},
+#'   \item \code{matrix_set_state()} sets one cell, or a block of cells when \code{taxon} or
+#'     \code{k} has several values. \code{value} is a digit 0-9, \code{?},
 #'     \code{-} or a TNT-style polymorphism such as \code{[01]}.
 #'   \item \code{matrix_add_character()} inserts a new character after position \code{after}
 #'     (0 = first, default = last); every taxon gets \code{state}.
-#'   \item \code{matrix_remove_character()} deletes the character at position \code{k}
+#'   \item \code{matrix_remove_character()} deletes the character(s) at position(s) \code{k}
 #'     (the last remaining character cannot be removed).
 #'   \item \code{matrix_set_char_name()} and \code{matrix_set_state_name()} attach a name to a
 #'     character, or to a state (\code{0}-\code{9}) of one character. An empty name removes it.
@@ -79,8 +80,9 @@
 #' Positions are 1-based (the first character is 1), whatever numbering the app displays.
 #'
 #' @param mm A matrix from \code{read_morpho_matrix()} (or an earlier result of these functions).
-#' @param taxon Taxon name or row number.
-#' @param k Character position (1 = first character).
+#' @param taxon Taxon name(s) or row number(s).
+#' @param k Character position (1 = first character). \code{matrix_set_state()} and
+#'   \code{matrix_remove_character()} accept several.
 #' @param value,state A state, see Details.
 #' @param after Position after which the new character is inserted.
 #' @param name Name to attach.
@@ -106,9 +108,11 @@ NULL
 #' @export
 matrix_set_state <- function(mm, taxon, k, value) {
   mm <- .matrix_meta(mm)
-  i <- .taxon_index(mm, taxon); k <- .char_index(mm, k)
+  if (!length(taxon) || !length(k)) stop("Choose at least one taxon and one character.")
+  i <- vapply(seq_along(taxon), function(j) .taxon_index(mm, taxon[j]), integer(1))
+  k <- vapply(k, function(x) .char_index(mm, x), integer(1))
   st <- .parse_state_value(value)
-  mm$chars[[i]][[k]] <- st
+  for (t in i) mm$chars[[t]][k] <- list(st)
   mm$edited[i, k] <- TRUE
   mm
 }
@@ -136,13 +140,14 @@ matrix_add_character <- function(mm, after = mm$n_chars, state = "?", name = "")
 #' @export
 matrix_remove_character <- function(mm, k) {
   mm <- .matrix_meta(mm)
-  k <- .char_index(mm, k)
-  if (mm$n_chars <= 1) stop("The last remaining character cannot be removed.")
+  if (!length(k)) stop("Choose at least one character.")
+  k <- unique(vapply(k, function(x) .char_index(mm, x), integer(1)))
+  if (length(k) >= mm$n_chars) stop("The last remaining character cannot be removed.")
   mm$chars <- lapply(mm$chars, function(ch) ch[-k])
   mm$char_names <- mm$char_names[-k]
   mm$state_names <- mm$state_names[-k]
   mm$edited <- mm$edited[, -k, drop = FALSE]
-  mm$n_chars <- mm$n_chars - 1L
+  mm$n_chars <- mm$n_chars - length(k)
   mm
 }
 

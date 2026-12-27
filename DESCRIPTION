@@ -1,8 +1,7 @@
 Package: SYNNER
-Title: SYNNER: Handling and Plotting Optimized Phenotypic
-        Characters on Phylogenetic Trees, with a Native Parsimony
-        Optimizer or TNT
-Version: 1.0.6
+Title: SYNNER: Handling and Plotting Optimized Phenotypic Characters on
+        Phylogenetic Trees, with a Native Parsimony Optimizer or TNT
+Version: 1.0.9
 Authors@R: 
     person("Omar M.", "Entiauspe-Neto", , "entiauspe@usp.br", role = c("aut", "cre"),
            comment = c(affiliation = "Universidade de São Paulo, Instituto de Biociências"))
@@ -25,3 +24,4 @@ RoxygenNote: 7.3.1
 NeedsCompilation: no
 Author: Omar M. Entiauspe-Neto [aut, cre] (Universidade de São Paulo, Instituto de Biociências)
 Maintainer: Omar M. Entiauspe-Neto <entiauspe@usp.br>
+Packaged: 2026-12-27 20:43:41 UTC; root
